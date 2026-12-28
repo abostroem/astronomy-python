@@ -1069,9 +1069,9 @@ faster, too.</p></li>
 </h3>
 <pre class="error" tabindex="0"><code>query2_erroneous = """SELECT
 TOP 3000
-source_id, ra, dec, pmra, pmdec, parallax
-FROM gaiadr2.gaia_source
 WHERE parallax &lt; 1
+source_id, ref_epoch, ra, dec, parallax
+FROM gaiadr2.gaia_source
 """</code></pre>
 </div>
 </div>
