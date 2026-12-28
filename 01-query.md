@@ -682,6 +682,21 @@ source_id, ref_epoch, ra, dec, parallax
 FROM gaiadr2.gaia_source
 """
 ```
+```python
+job2_erroneous = Gaia.launch_job(query2_erroneous)
+```
+This produces an error:
+
+```output
+---------------------------------------------------------------------------
+HTTPError                                 Traceback (most recent call last)
+Cell In[41], line 1
+----> 1 job2_erroneous = Gaia.launch_job_async(query2_erroneous)
+
+File ~/miniforge3/envs/AstronomicalData/lib/python3.15/site-packages/astroquery/gaia/core.py:1233, in GaiaClass.launch_job_async(self, query, name, output_file, output_format, verbose, dump_to_file, background, upload_resource, upload_table_name, autorun)
+
+[Output truncated]
+```
 
 :::::::::::::::::::::::::
 
@@ -731,7 +746,7 @@ Here is a solution using `>` and `<` operators:
 ```python
 query2_sol1 = """SELECT 
 TOP 10
-source_id, ref_epoch, ra, dec, parallax
+source_id, ra, dec, pmra, pmdec, parallax
 FROM gaiadr2.gaia_source
 WHERE parallax < 1 
   AND bp_rp > -0.75 AND bp_rp < 2
@@ -741,14 +756,22 @@ WHERE parallax < 1
 And here is a solution using the `BETWEEN` operator:
 
 ```python
-query2_sol2 = """SELECT 
-TOP 10
-source_id, ref_epoch, ra, dec, parallax
+query2_sol2 = """SELECT
+TOP 3000
+source_id, ra, dec, pmra, pmdec, parallax
 FROM gaiadr2.gaia_source
-WHERE parallax < 1 
+WHERE parallax < 1
   AND bp_rp BETWEEN -0.75 AND 2
 """
 ```
+
+Run the queries and view the results as before:
+
+```python
+job2_sol1 = Gaia.launch_job(query2_sol1)
+results2_sol1 = job2_sol1.get_results()
+```
+
 
 :::::::::::::::::::::::::
 
