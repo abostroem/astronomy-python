@@ -731,7 +731,7 @@ Here is a solution using `>` and `<` operators:
 ```python
 query2_sol1 = """SELECT 
 TOP 10
-source_id, ref_epoch, ra, dec, parallax
+source_id, ra, dec, pmra, pmdec, parallax
 FROM gaiadr2.gaia_source
 WHERE parallax < 1 
   AND bp_rp > -0.75 AND bp_rp < 2
@@ -741,11 +741,11 @@ WHERE parallax < 1
 And here is a solution using the `BETWEEN` operator:
 
 ```python
-query2_sol2 = """SELECT 
-TOP 10
-source_id, ref_epoch, ra, dec, parallax
+query2_sol2 = """SELECT
+TOP 3000
+source_id, ra, dec, pmra, pmdec, parallax
 FROM gaiadr2.gaia_source
-WHERE parallax < 1 
+WHERE parallax < 1
   AND bp_rp BETWEEN -0.75 AND 2
 """
 ```
