@@ -36,10 +36,12 @@ We will use the _Miniforge_ distribution of Python.
 
 ### Python
 
-Download and install [MiniForge](https://conda-forge.org/download/).
+If you do not already have a Conda installation, download and install [MiniForge](https://conda-forge.org/download/). 
+Note: MiniForge creates its own directory and will no affect any other python installation that you already have.
 
 To create a new Conda environment, which includes the additional packages we will be using
-in this workshop, you will need the environment file (`environment.yml`) you downloaded in the data section.
+in this workshop, you will need the environment file (`environment.yml`) you downloaded in the data section. Note: this
+will create a new Conda environment and will not affect any environment or python installations that you currently have.
 
 In a Terminal or Jupyter Prompt, make sure you are in the `student_download` directory, where `environment.yml` is stored, and run:
 
